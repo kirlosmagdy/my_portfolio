@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kirolos Magdy">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0b04a"/>
+      <stop offset="1" stop-color="#c48014"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0d0b09"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#e39b25" stroke-opacity=".35"/>
+  <path d="M18 16v32" stroke="url(#g)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M18 33.5 33 16" stroke="url(#g)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M23.5 29.5 34 48" stroke="url(#g)" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M41 48V25l7 9 7-9v23" stroke="#308466" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
