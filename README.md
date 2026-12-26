@@ -1,46 +1,132 @@
+<div align="center">
+
 # Kirolos Magdy — Portfolio
 
-A dark, 3D portfolio site with no build step: plain HTML + CSS + JavaScript, plus Three.js (bundled locally). Works by double-clicking `index.html`, with no server needed.
+**Data Engineer · Analytics Engineer · Data Analyst**
 
-## Structure
+A dark, cinematic 3D portfolio — every role, project and CV in one place.
+No frameworks, no build step, no dependencies to install: plain HTML, CSS and vanilla JavaScript, with Three.js bundled locally so it also runs fully offline.
+
+[**🌐 Live site — kirolosmagdy.vercel.app**](https://kirolosmagdy.vercel.app/) &nbsp;·&nbsp;
+[LinkedIn](https://linkedin.com/in/kirolos-magdy1) &nbsp;·&nbsp;
+[GitHub](https://github.com/kirlosmagdy) &nbsp;·&nbsp;
+[Email](mailto:kirolosmagdy242@gmail.com)
+
+[![Live](https://img.shields.io/badge/LIVE-kirolosmagdy.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://kirolosmagdy.vercel.app/)
+[![No build step](https://img.shields.io/badge/build_step-none-e39b25?style=for-the-badge)](#-how-it-is-built)
+[![Three.js](https://img.shields.io/badge/3D-three.js-308466?style=for-the-badge&logo=threedotjs&logoColor=white)](#-how-it-is-built)
+
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](#-how-it-is-built)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](#-how-it-is-built)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](#-how-it-is-built)
+[![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)](#-how-it-is-built)
+[![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://kirolosmagdy.vercel.app/)
+
+</div>
+
+<img src="docs/screenshots/hero.webp" alt="Home page: 3D portrait disc, orbiting rings and floating stack chips" width="100%" />
+
+---
+
+## Why this exists
+
+Recruiters and hiring managers don't read CVs the same way, and the same project is worth telling differently to a **Data Engineer**, an **Analytics Engineer** and a **Data Analyst** role. Instead of three static CV sites, this one site holds:
+
+* **three tailored CVs** (one per role) with their own preview + download,
+* **ten projects**, each written up for the roles it belongs to — pipeline diagram, bullets, stack and repo link,
+* **a single link** that can be shared straight into an application (`/#data-engineer`, `/#analytics-engineer`, `/#data-analyst`).
+
+The whole page is generated from **one data file**, which makes adding a new project a 10-line change instead of a redesign.
+
+## Features
+
+| | |
+|---|---|
+| 🎴 **Roles deck** | Three 3D flip cards. Click one and it flips to its key numbers and opens a detail stage: tailored CV (preview + download), skill matrix, and every project listed in that CV. |
+| 🧱 **Project library** | A wide *client work* spotlight card plus a 9-card grid with role filters. Any card expands into a large panel with the pipeline flow diagram, all bullet points, the stack, the "listed in my CVs" badges, a **View repository** button and — for live products — an **Open the live site** button. |
+| 🛰️ **3D scene** | A Three.js particle field that morphs with the active role (pipeline → schema → bars), an orbiting-ring portrait disc, and a subtle noise/vignette layer. Bundled locally, so no CDN and no internet needed. |
+| 🗺️ **Journey timeline** | Freelance work, education and certifications in one timeline, typed by kind (work / edu / cert) with generated counters. |
+| 📄 **CV system** | Each role streams its own PDF in an in-page modal, or downloads it directly. Page-1 previews are pre-rendered, so the cards stay fast. |
+| ✉️ **Contact** | One-click copy email, WhatsApp and phone actions, LinkedIn/GitHub links, five freelance profiles, and a contact form that posts through Netlify Forms (or falls back to the visitor's mail app anywhere else). |
+| ⌨️ **Interaction detail** | Keyboard navigation (← → / Esc), swipe on phones, deep links to a role, a floating role dock, scroll-reveal, tilt-on-hover, and a loader. |
+| ♿ **Respectful of the visitor** | Honours `prefers-reduced-motion`, real `<button>`/`<a>` semantics, ARIA labels and focus handling in both the CV and project dialogs. |
+| 📱 **Responsive** | One layout from 360 px to ultrawide — the roles deck scrolls sideways on phones, the project grid reflows 3 → 2 → 1. |
+
+<div align="center">
+<img src="docs/screenshots/projects.webp" alt="Projects section with the client-work spotlight card and role filters" width="74%" />
+<img src="docs/screenshots/mobile.webp" alt="Mobile home page" width="22%" />
+</div>
+
+## 🔧 How it is built
+
+There is **no framework, no bundler and no `npm install`**. Three files of vanilla JavaScript do the work:
+
+| File | Responsibility |
+| --- | --- |
+| `index.html` | Page skeleton and static markup (hero, sections, dialogs, form). |
+| `assets/js/data.js` | **All content** — profile, roles, CVs, projects, skills, timeline, freelance links — as plain objects. |
+| `assets/js/main.js` | Renders everything from `data.js`, then wires the interactions: flip cards, filters, FLIP-animated project panel, CV modal, copy-to-clipboard, form, reveal/tilt effects. |
+| `assets/js/scene.js` | The Three.js particle scene: geometry morphs per role, pauses when a dialog opens, disabled under reduced motion. |
+| `assets/css/style.css` | Design system: warm-black palette, amber accent, teal secondary, fluid type scale, self-hosted fonts. |
+
+**Stack:** HTML5 · modern CSS (custom properties, `@property`, mask/gradients, container-friendly grid) · vanilla ES2020 JavaScript · Three.js `r1xx` (vendored) · Space Grotesk / Inter / Instrument Serif / JetBrains Mono (self-hosted `.woff2`) · deployed on Vercel.
+
+```text
+.
+├── index.html
+├── assets
+│   ├── css/style.css
+│   ├── js/data.js          # ← all the content lives here
+│   ├── js/main.js
+│   ├── js/scene.js
+│   ├── cv/                 # the 3 downloadable CVs (PDF)
+│   ├── img/                # portrait cut-out, avatar/OG image, CV previews, favicon
+│   └── vendor/             # three.js + the 4 self-hosted fonts
+├── docs/
+│   ├── EDITING-GUIDE.md    # how to change any content or colour
+│   └── screenshots/
+├── netlify.toml            # cache headers (Netlify mirror only)
+└── README.md
 ```
-index.html              → page skeleton (hero, about, contact…)
-assets/js/data.js       → ALL content: roles, projects, skills, timeline, Projects-section list
-assets/js/main.js       → renders content + interactions (tilt, modal, filters, form)
-assets/js/scene.js      → Three.js particle scene that morphs per role
-assets/vendor/          → three.js + fonts (offline, no internet needed)
-assets/css/style.css    → styles (warm black + amber accent + teal secondary)
-assets/cv/*.pdf         → the 3 downloadable CVs
-assets/img/             → portrait cut-out (hero), avatar/OG image, CV previews, favicon
-assets/vendor/*.woff2   → the 4 self-hosted fonts (Space Grotesk, Inter, Instrument Serif, JetBrains Mono)
+
+## 🚀 Run it locally
+
+```bash
+git clone https://github.com/kirlosmagdy/my_portfolio.git
+cd my_portfolio
 ```
 
-## How the Roles section works
-* The three roles sit side by side as 3D cards (on phones they scroll sideways).
-* Clicking a card flips it over to show its key numbers, then opens that role's details underneath: its CV (preview + download), skills and every project listed in that CV.
-* Clicking any project card (in a role or in the Projects section) zooms it into a large panel with the pipeline diagram, all bullet points, the stack and the GitHub link. Use the arrows (or ← →) to move between projects, and Esc to close.
-* Switch roles with the tabs, the ← → arrows (keyboard arrows also work), or a swipe on phones. ✕ or `Esc` closes it.
-* **Share a link to one role:** `kirolosmagdy.vercel.app/#data-analyst` (or `#data-engineer`, `#analytics-engineer`) opens the page with that role already open, handy when you apply for a specific job.
+Then either **double-click `index.html`** — it works straight from the file system, no server needed — or serve it if you prefer a real origin:
 
-## Update content
-* **Add or edit a project:** add it to `PROJECTS` in `data.js`, then put its key in a role's `projects: [...]` list. Role-specific bullet points (copied from that CV) go in the role's `points: { key: [...] }`, the tools written in brackets in that CV go in `stack: { key: [...] }`, and an optional label override goes in `tags: { key: "..." }`. `flow: [...]` is the pipeline diagram shown when the project is opened, and an optional `live: "https://..."` adds an **Open the live site** button to that panel (used by *Daily Tech & Data Pulse*).
-* **Projects section:** `SPOTLIGHT` is the wide client-work card on top (the freelance lead-generation project); `FEATURED` are the 9 cards below it (three rows of three), newest first — `dailytech` is the *Daily Tech & Data Pulse* automation project. The role filter tabs and their counts are built automatically from each role's `projects` list, and rows are always filled evenly (e.g. 5 cards = 3 + 2).
-* **Freelance profiles (Contact section):** edit the `FREELANCE` list in `data.js` (name, short mark, note, URL).
-* **Phone / WhatsApp:** the two buttons in the Contact section are in `index.html` (`wa.me/201207667431` and `tel:+201207667431`).
-* **Replace a CV:** overwrite the PDF in `assets/cv/` (keep the same file name). To refresh its preview image, export page 1 as an image to `assets/img/cv-de.webp` / `cv-ae.webp` / `cv-da.webp` (935 × 1210 works well).
-* **Replace the portrait:** `assets/img/kirolos-cutout.webp` is the transparent cut-out used in the hero (about 800 px wide, head centred, cropped at the chest); `assets/img/kirolos-avatar.jpg` is the 400 × 400 square used as the social/OG image.
-* **Change the colours:** edit `--accent` (amber `#e39b25`), `--gold` (`#c48014`, italic words) and `--teal` (`#308466`) at the top of `assets/css/style.css`. The 3D particle colours are `PARTICLE_COLORS` in `main.js`.
-* **Journey timeline:** edit `TIMELINE` in `data.js`. Each entry has a `type` (`work`, `edu` or `cert`) that sets its label and icon, plus optional `tags` and a `link`.
+```bash
+python3 -m http.server 8080     # → http://localhost:8080
+```
 
-## Open it on your computer
-1. **Extract the zip first** (right-click → *Extract All…*). Don't open `index.html` from inside the zip window, because then the browser can't find the images, CVs and scripts.
-2. Double-click `portfolio/index.html` and it opens in your browser.
+## ✏️ Updating the content
 
-Note: when the site is opened from a folder, the contact form opens the visitor's email app instead of sending. Once it's live on Netlify, the form sends messages normally.
+Every word on the page comes from `assets/js/data.js`: add a project to `PROJECTS`, list its key in a role's `projects`, and it appears everywhere — the grid, the filters, the role stage and the counts. Step-by-step instructions (projects, CVs, portrait, colours, timeline, freelance links) are in **[docs/EDITING-GUIDE.md](docs/EDITING-GUIDE.md)**.
 
-## Deploy
-**Vercel (current live site — kirolosmagdy.vercel.app):** push to the GitHub repo, or run `vercel --prod` in this folder. No build step, publish directory `.`.
+Two rules worth remembering:
 
-**Netlify (kirolosmagdy.netlify.app):** https://app.netlify.com → your existing site → **Deploys** → drag and drop the whole folder. The contact form works there automatically through **Netlify Forms** (messages show up under *Forms* in the dashboard; you can turn on email notifications). On any other host, the form falls back to opening the visitor's email app.
+1. **Replace a CV** by overwriting the PDF in `assets/cv/` (same file name) and re-exporting page 1 to `assets/img/cv-*.webp`.
+2. **Keep the folder structure** if you upload files manually — `assets/css`, `assets/js`, `assets/cv`, `assets/img`, `assets/vendor`.
 
-GitHub Pages / Vercel also work: just publish the folder as-is.
+## ☁️ Deployment
+
+The site is live on **Vercel → [kirolosmagdy.vercel.app](https://kirolosmagdy.vercel.app/)**, deployed straight from this repository's `main` branch: no build command, no output directory tricks, framework preset **Other**, publish root `.`.
+
+* **Vercel** (primary): every push to `main` triggers a production deployment. Manual deploy: `npx vercel --prod`.
+* **Netlify** (optional mirror): `kirolosmagdy.netlify.app` — drag the folder onto *Deploys*; `netlify.toml` adds the cache headers and the form works through Netlify Forms.
+* **GitHub Pages** (optional): publish the repository root as-is.
+
+## 📬 Contact
+
+**Kirolos Magdy** — Data Engineer · Analytics Engineer · Data Analyst — Alexandria, Egypt
+
+[kirolosmagdy242@gmail.com](mailto:kirolosmagdy242@gmail.com) · [+20 120 766 7431](tel:+201207667431) · [LinkedIn](https://linkedin.com/in/kirolos-magdy1) · [GitHub](https://github.com/kirlosmagdy) · [Live portfolio](https://kirolosmagdy.vercel.app/)
+
+Open to full-time **Data Engineer / Analytics Engineer / Data Analyst** roles and freelance data work.
+
+---
+
+<div align="center"><sub>Designed and built by Kirolos Magdy · hand-written HTML, CSS and JavaScript · no template</sub></div>
